@@ -1,96 +1,56 @@
-import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { Navbar } from './components/Navbar';
-import { VisualLandingPage } from './sections/VisualLandingPage';
-import { HeroSection } from './sections/HeroSection';
-import { MassAvionicsSection } from './sections/MassAvionicsSection';
-import { FlightSimulatorSection } from './sections/FlightSimulatorSection';
-import { PropulsionSection } from './sections/PropulsionSection';
-import { RecoveryPhysicsSection } from './sections/RecoveryPhysicsSection';
-import { Footer } from './components/Footer';
-import { MISSION_CONSTANTS } from './data/rocketData';
+import { useState } from 'react'
+import { ArrowDown, ArrowUpRight, Check, FileText, Menu, X } from 'lucide-react'
+import { FlightSimulatorSection } from './sections/FlightSimulatorSection'
+import './portfolio.css'
 
-export function App() {
-  const [viewMode, setViewMode] = useState<'visual' | 'engineering'>('visual');
-
-  const handleEnterEngineering = (targetSection?: string) => {
-    setViewMode('engineering');
-    setTimeout(() => {
-      if (targetSection) {
-        const el = document.getElementById(targetSection);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 60);
-  };
-
-  const handleFooterNavigate = (mode: 'visual' | 'engineering', sectionId?: string) => {
-    if (mode === 'visual') {
-      setViewMode('visual');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      handleEnterEngineering(sectionId);
-    }
-  };
-
-  return (
-    <div
-      id="inicio"
-      className="min-h-screen bg-[#0B0B0B] text-[#FFF3E0] flex flex-col selection:bg-[#D8903D] selection:text-[#0B0B0B]"
-    >
-      <Navbar
-        viewMode={viewMode}
-        onToggleViewMode={setViewMode}
-        teamNumber={MISSION_CONSTANTS.teamNumber}
-        groupCode={MISSION_CONSTANTS.groupCode}
-      />
-
-      <main className="flex-1">
-        {viewMode === 'visual' ? (
-          <VisualLandingPage
-            onEnterEngineering={handleEnterEngineering}
-            teamNumber={MISSION_CONSTANTS.teamNumber}
-            groupCode={MISSION_CONSTANTS.groupCode}
-          />
-        ) : (
-          <div className="pt-20 animate-fadeIn">
-            {/* Top Banner in Engineering & Simulator Mode */}
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setViewMode('visual');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-2 text-xs font-mono text-[#E7B56A] hover:text-[#FFF3E0] transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Volver a Landing Page</span>
-              </button>
-              <span className="text-xs font-mono text-[#F8D6A1]/65">
-                INGENIERÍA &amp; SIMULADOR • {MISSION_CONSTANTS.teamNumber} • {MISSION_CONSTANTS.groupCode}
-              </span>
-            </div>
-
-            <HeroSection />
-            <FlightSimulatorSection />
-            <MassAvionicsSection />
-            <PropulsionSection />
-            <RecoveryPhysicsSection />
-          </div>
-        )}
-      </main>
-
-      <Footer
-        onNavigateView={handleFooterNavigate}
-        teamNumber={MISSION_CONSTANTS.teamNumber}
-        groupCode={MISSION_CONSTANTS.groupCode}
-      />
-    </div>
-  );
+const evidence = 'evidencias/'
+const report = evidence + 'reporte-wafle.pdf'
+const sections = [['Misión', 'mision'], ['Ingeniería', 'ingenieria'], ['Vuelos', 'vuelos'], ['Resultados', 'resultados'], ['Equipo', 'equipo'], ['Informe', 'informe']]
+const members = [
+  ['María Paula López Moreno', 'maria-paula-lopez.jpg', 'Documentación y registro', 'Elaboró reportes y páginas web, documentó las pruebas en fotografía y registró datos experimentales.'],
+  ['Karen Andrea Alba Rivera', 'karen-alba.jpg', 'Investigación', 'Investigó los temas del reto y participó en las actividades académicas del equipo.'],
+  ['Ruth Elizabeth Ramírez Rosales', 'ruth-rosales.jpg', 'Construcción', 'Participó en la elaboración física del cohete y en su desarrollo técnico.'],
+  ['Pablo Medardo Domínguez Obeso', 'pablo-dominguez.png', 'Propulsión', 'Participó en la integración del motor comercial y en el análisis del ascenso, según la documentación técnica del equipo.'],
+  ['Jovany Quintero Gámez', 'jovany-quintero.jpg', 'Modelado y predicción', 'Se encargó del modelado 3D, la planeación y las predicciones de desempeño.']
+]
+const stages = [
+  ['Identidad y recuperación', 'El equipo adoptó la identidad WAFLE y probó dos modelos de paracaídas. Registró tres intentos de cada uno, con fotografías de las cubiertas plegadas y extendidas.'],
+  ['Del descenso al modelo', 'El peso actúa hacia abajo. Al caer, el aire ejerce una fuerza hacia arriba. El equilibrio entre ambas fuerzas permitió estudiar la velocidad terminal y comparar recuperaciones.'],
+  ['Diseño y manufactura', 'El diseño documentado combina un cuerpo de opalina con piezas impresas en 3D. La ojiva de PLA Aero aloja el altímetro, las aletas estabilizan el cuerpo y el portamotor sostiene el motor comercial.'],
+  ['Ensayo y simulación', 'El equipo analizó la señal del sensor de fuerza en MATLAB. RPL permitió estudiar la estabilidad y la trayectoria por fases. OpenRocket aportó una simulación de otra configuración.'],
+  ['Del modelo al campo', 'Las bitácoras registraron la trayectoria y el estado del prototipo después de cada vuelo. En GAMMA, la predicción y el altímetro correspondieron por fin al mismo lanzamiento.']
+]
+const charts = [
+  ['Fuerzas', 'fuerzas.png', 'F(t) · Fuerza en newtons', 'El empuje domina al inicio. Cuando se agota el motor, la gravedad sigue actuando y el arrastre cambia de sentido con el movimiento.'],
+  ['Aceleración', 'aceleracion.png', 'a(t) · Aceleración en m/s²', 'El pico inicial coincide con el empuje. El cambio brusco posterior corresponde a la apertura del sistema de recuperación en el modelo.'],
+  ['Velocidad', 'velocidad.png', 'v(t) · Velocidad en m/s', 'El cruce por cero marca el apogeo. En el descenso, la velocidad es negativa porque el eje vertical apunta hacia arriba.'],
+  ['Posición', 'posicion.png', 's(t) · Altura en metros', 'La curva alcanza 89.56 m a los 4.45 s en esta configuración previa. El retorno a cero representa la llegada al suelo.']
+]
+function Figure({file, caption, alt}: {file:string, caption:string, alt:string}) {
+  return <figure className="photo"><a href={evidence + file} target="_blank" rel="noreferrer" aria-label={'Ampliar: ' + caption}><img loading="lazy" src={evidence + file} alt={alt}/></a><figcaption>{caption}</figcaption></figure>
+}
+function Charts() {
+  const [index, setIndex] = useState(0)
+  const [label, file, unit, detail] = charts[index]
+  return <div className="chart-panel"><div className="graph-controls" aria-label="Seleccionar gráfica">{charts.map(([name], i) => <button type="button" key={name} aria-pressed={i===index} onClick={()=>setIndex(i)}>{name}</button>)}</div><div className="graph-body"><div><h3>{unit}</h3><p>{detail}</p><a className="textlink" href={evidence + file} target="_blank" rel="noreferrer">Ampliar gráfica <ArrowUpRight size={16}/></a></div><img src={evidence + file} alt={'Gráfica de ' + label.toLowerCase() + ' en función del tiempo, vuelo completo y primeros cinco segundos'}/></div></div>
+}
+export default function App() {
+  const [open, setOpen] = useState(false)
+  if(new URLSearchParams(location.search).has('laboratorio')) return <main className="lab"><a className="pf-button" href="./#ingenieria">← Volver al portafolio</a><h1>Laboratorio de recuperación</h1><p>Exploración del diseño V10. Los parámetros ajustables pertenecen al simulador de la primera versión del sitio.</p><FlightSimulatorSection/></main>
+  return <div className="portfolio"><a className="skip" href="#contenido">Saltar al contenido</a>
+    <header className="mast"><div className="wrap top"><a href="#inicio" aria-label="WAFLE, inicio" className="brand"><img src="images/brand/logo-horizontal.png" alt="WAFLE Rocket Tec"/></a><button type="button" className="menu-toggle" aria-expanded={open} aria-controls="pf-nav" onClick={()=>setOpen(!open)} aria-label={open?'Cerrar menú':'Abrir menú'}>{open?<X/>:<Menu/>}</button><nav id="pf-nav" className={open?'opened':''}>{sections.map(([name,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{name}</a>)}</nav></div></header>
+    <main id="contenido"><section id="inicio" className="hero"><div className="wrap hero-grid"><div className="hero-copy"><div className="eyebrow"><i/> Rocket Tec Sinaloa · 2026</div><h1>El vuelo<br/>de <em>WAFLE.</em></h1><p>De dos pruebas de campo a GAMMA, el lanzamiento que nos permitió comparar una predicción con la altura real de nuestro cohete.</p><a href="#vuelos" className="pf-button">Ver la campaña <ArrowDown size={17}/></a></div><figure className="hero-photo"><img fetchPriority="high" src={evidence+'despues.webp'} alt="Los cinco integrantes de WAFLE en el campo después de recuperar el cohete"/><figcaption><span className="dot"/> GAMMA · Después de la recuperación</figcaption></figure></div></section>
+    <div className="numbers"><div className="wrap metrics">{[['66.1','m','Apogeo previsto · RPL'],['68','m','Apogeo medido · altímetro'],['2.79','%','Error respecto a la medición']].map(([v,u,l])=><div key={l}><strong>{v}<small>{u}</small></strong><span>{l}</span></div>)}</div></div>
+    <section id="mision" className="wrap section intro"><div><div className="eyebrow">Nuestra misión</div><h2>¿Qué tan cerca estuvo la predicción?</h2></div><div><p className="lead">El reto del grupo 502, equipo 04, del Tecnológico de Monterrey, Campus Sinaloa, fue anticipar el vuelo de un prototipo y recuperar el cohete para evaluar el resultado.</p><p>Partimos de la física de las fuerzas, expresamos el movimiento mediante ecuaciones y usamos simulación para estimar la altura. Guardar la predicción antes del lanzamiento nos permitió contrastarla después con una medición independiente.</p><p className="note">Socios formadores · Optimen y Clúster Aeroespacial del Bajío.</p></div></section>
+    <section id="ingenieria" className="paper"><div className="wrap section"><div className="eyebrow">Ruta de ingeniería</div><h2>Del paracaídas al prototipo.</h2><div className="route">{stages.map(([title,body],i)=><article key={title}><span className="step">{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{body}</p></article>)}</div><div className="pair"><Figure file="ensamble-cad.webp" caption="Ensamble digital del cohete en el manual de construcción." alt="Vista del ensamble con la ojiva, el cuerpo y las aletas"/><Figure file="modelo-rpl.png" caption="Diseño previo en RPL con los centros de masa y de presión." alt="Vista lateral del cohete instrumentado del reporte"/></div><p className="note">SolidWorks se usó para el diseño de componentes. El material disponible para publicación documenta el ensamble digital y el cohete terminado. No se dispone aquí de fotografías verificadas de la impresión en curso, del ensamble físico paso a paso ni de una captura de Flow Simulation.</p>
+    <h3 className="subhead">Dos modelos de paracaídas, seis ensayos</h3><div className="pair"><Figure file="paracaidas-a.webp" caption="Modelo A · Cubierta extendida antes de los ensayos." alt="Primer prototipo de paracaídas del equipo"/><Figure file="paracaidas-b.webp" caption="Modelo B · Segunda iteración de la cubierta." alt="Segundo prototipo de paracaídas del equipo"/></div><p>Las fotografías permiten comparar la construcción. La hoja de pruebas dejó vacíos los tiempos de caída, de modo que no se puede determinar con esos registros cuál descendió más despacio.</p><details><summary>Ver el primer ensayo del modelo B</summary><video className="trial" controls playsInline preload="none" src={evidence+"ensayo-b.mp4"} aria-label="Primer ensayo de recuperación del modelo B"/></details>
+    <div className="static-block"><div><div className="eyebrow">Prueba estática · Corrida 8</div><h3>El empuje, medido en tierra.</h3><p>El sensor registró 761 muestras. En MATLAB se descontó la señal de reposo y se integró la fuerza en el tiempo. El máximo corregido fue de <b>12.54 N</b> y el impulso integrado fue de <b>2.21 N·s</b>.</p></div><Figure file="empuje.png" caption="Registro experimental del equipo. Línea de base calculada durante los primeros cuatro segundos." alt="Fuerza experimental frente al tiempo con un pico a los 4.84 segundos"/></div>
+    <a className="textlink" href="?laboratorio">Explorar el simulador de recuperación V10 <ArrowUpRight size={16}/></a></div></section>
+    <section className="wrap section"><div className="eyebrow">Física del vuelo</div><h2>Cuatro fases en el modelo.</h2><div className="phases">{[['I','Despegue a MaxQ','Durante el ascenso inicial actúan empuje, peso y arrastre. RPL usa el fin del empuje como frontera del cálculo. MaxQ designa la máxima presión dinámica.'],['II','MaxQ a apogeo','El cohete sigue ascendiendo por inercia y pierde velocidad. En la simulación del informe, el paracaídas abrió durante esta fase.'],['III','Apogeo a separación','Esta fase representa la caída con el paracaídas cerrado. La apertura anticipada dejó esta fase sin intervalo en el diseño simulado.'],['IV','Recuperación','Con el paracaídas abierto, el arrastre frena la caída. En GAMMA se confirmó el despliegue y el cohete llegó al suelo en perfecto estado.']].map(([n,t,p])=><article key={n}><span className="eyebrow">Fase {n}</span><h3>{t}</h3><p>{p}</p></article>)}</div><p className="note">Gráficas originales del diseño instrumentado del reporte, con un apogeo simulado de 89.56 m. GAMMA corresponde a una configuración posterior.</p><Charts/></section>
+    <section id="vuelos" className="paper"><div className="wrap section"><div className="eyebrow">Campaña de lanzamiento</div><h2>Tres vuelos de campo.</h2><div className="missions">{[['ALFA-4','13 nov 2026','20 m','El cohete de 52 g se desvió lateralmente. El altímetro registró 20 m y la apertura del paracaídas fue incompleta o ausente. Se recuperó completo.'],['BETA-4','02 dic 2026','Sin altímetro','La versión de 30 g ascendió casi en vertical. El paracaídas abrió por completo y el cohete se recuperó sin daños.'],['GAMMA','04 dic 2026','68 m','Lanzamiento final del grupo 502, equipo 04. El altímetro registró 68 m. El paracaídas abrió y el equipo recuperó el cohete en perfecto estado.']].map(([n,date,h,d])=><article key={n}><small>{date}</small><h3>{n}</h3><strong>{h}</strong><p>{d}</p></article>)}</div><div className="pair campaign"><Figure file="antes.webp" caption="GAMMA · Antes del lanzamiento." alt="Equipo con el cohete en la mesa antes de GAMMA"/><Figure file="despues.webp" caption="GAMMA · Después de la recuperación." alt="Equipo reunido en el campo después de GAMMA"/></div><details><summary>Ver fotografía de la bitácora ALFA-4</summary><Figure file="alfa.webp" caption="Fotografía grupal incluida en la bitácora ALFA-4." alt="Fotografía de equipo de la primera bitácora"/></details><div className="pair movies">{[['despegue.mp4','El despegue en cámara lenta','Extracto de 9 segundos del video original.'],['vuelo.mp4','El vuelo completo','Grabación continua a velocidad normal.']].map(([f,t,p])=><article key={f}><video controls playsInline preload="metadata" aria-label={t} src={evidence+f}/><h3>{t}</h3><p>{p} <a href={evidence+f}>Abrir video ↗</a></p></article>)}</div></div></section>
+    <section id="resultados" className="wrap section"><div className="eyebrow"><Check size={16}/> Misión GAMMA completada</div><h2>1.9 metros de diferencia.</h2><div className="result-grid"><div className="bars" aria-label="Alturas en una escala común de cero a setenta metros">{[['RPL','66.1',66.1],['Altímetro','68',68]].map(([l,v,n])=><div key={String(l)}><div className="bar-label"><b>{l}</b><strong>{v} m</strong></div><div className="track"><i style={{width:Number(n)/70*100+'%'}}/></div></div>)}<div className="axis"><span>0 m</span><span>70 m</span></div></div><div><p className="lead">El vuelo superó en 1.9 m la altura prevista. La diferencia absoluta dividida entre los 68 m medidos da un error de 2.79 %.</p><p>La diferencia por sí sola no identifica una causa. Harían falta mediciones de las condiciones del vuelo y de la incertidumbre del sensor para distinguir sus efectos. El equipo no obtuvo una predicción independiente del apogeo en MATLAB.</p></div></div><h3 className="subhead">Lo que cambió después de las pruebas</h3><p className="reading">ALFA mostró el límite de un modelo vertical cuando la trayectoria se desvía. BETA permitió observar una recuperación completa, pero faltó una medición de altura. En GAMMA pudimos asociar el pronóstico y la lectura del altímetro al mismo prototipo. Para repetir la comparación, conviene guardar juntos la configuración simulada, las condiciones del día y el registro del sensor en cada vuelo.</p></section>
+    <section id="equipo" className="paper"><div className="wrap section"><div className="eyebrow">Grupo 502 · Equipo 04</div><h2>Quiénes hicieron WAFLE.</h2><p className="reading">Las decisiones de diseño pasaron del modelo digital al taller. El registro fotográfico, las bitácoras y las mediciones permitieron que quienes analizaron el vuelo pudieran reconstruir lo que ocurrió en el campo.</p><div className="people">{members.map(([n,f,role,desc])=><article key={n}><img loading="lazy" src={'images/team/'+f} alt={n}/><small>{role}</small><h3>{n}</h3><p>{desc}</p></article>)}</div></div></section>
+    <section id="informe" className="wrap section intro"><div><div className="eyebrow">Documentación</div><h2>El reporte de vuelo.</h2><a href={report} className="pf-button"><FileText size={18}/> Leer reporte IMRaD</a></div><div><p className="lead">El informe del 3 de diciembre reúne el diseño digital, los ensayos del paracaídas, la prueba estática y los vuelos ALFA y BETA. El portafolio incorpora además la misión final GAMMA del 4 de diciembre.</p><p>Edición pública del informe. Las fotografías, bitácoras y resultados pertenecen al equipo WAFLE. Agradecemos al Tecnológico de Monterrey, Campus Sinaloa, a Optimen y al Clúster Aeroespacial del Bajío por su participación en el reto.</p><div className="sources"><a href="https://echucuan.github.io/rpl/">Rocket Physics Lab Sinaloa ↗</a><a href="https://echucuan.github.io/rocketTecSinaloa2026/">Rocket Tec Sinaloa 2026 ↗</a></div></div></section>
+    </main><footer><div className="wrap"><img src="images/brand/logo-horizontal.png" alt="WAFLE Rocket Tec"/><span>Tecnológico de Monterrey · Campus Sinaloa</span><a href="#inicio">Volver arriba ↑</a></div></footer></div>
 }
 
-export default App;
