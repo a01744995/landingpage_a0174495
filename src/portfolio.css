@@ -29,3 +29,78 @@
 @media(max-width:400px){.route,.phases {grid-template-columns:1fr}.metrics strong {font-size:26px}.people img {height:145px}.pair {grid-template-columns:1fr}.hero h1 {font-size:50px}}
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto!important}}
 .trial {display:block;width:min(100%,700px);max-height:440px;background:#141714;border-radius:5px;margin-top:10px}
+
+.mast {background:#111412ef;backdrop-filter:blur(16px)}
+.mast nav {gap:clamp(12px,2vw,31px)}
+.mast nav a {padding-block:12px;transition:color .18s ease}
+.reading-progress {display:none}
+.hero {
+  background:
+    radial-gradient(ellipse at 11% 16%,#4b3823 0,transparent 56%),
+    linear-gradient(90deg,#ffffff09 1px,transparent 1px),
+    linear-gradient(#ffffff09 1px,transparent 1px),#131713;
+  background-size:auto,46px 46px,46px 46px,auto;
+}
+.hero-grid {padding-block:clamp(35px,7vw,110px)}
+.hero-photo {
+  border:1px solid #f3b76165;
+  border-radius:21px;
+  box-shadow:0 24px 64px #080a08a8,0 0 34px #f9b75814;
+}
+.hero-photo img {display:block}
+.hero-actions {display:flex;align-items:center;gap:15px 23px;flex-wrap:wrap}
+.hero-secondary {display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:.87rem;color:var(--ink)}
+.hero-secondary:hover {color:var(--gold)}
+.pf-button {border-radius:8px;transition:background .18s ease,transform .18s ease}
+.pf-button:hover {transform:translateY(-2px)}
+.numbers {background:linear-gradient(100deg,#242a22,#191e19)}
+.photo a,.chart-panel,.bars,.movies video {border-radius:12px}
+.photo img {transition:transform .3s ease}
+.photo a:hover img {transform:scale(1.025)}
+.graph-controls button {transition:background .18s ease,color .18s ease}
+.graph-controls button:hover:not([aria-pressed=true]) {background:#32392e}
+.graph-body {animation:chart-in .22s ease-out}
+@keyframes chart-in {from {opacity:.45;transform:translateY(4px)} to {opacity:1;transform:none}}
+.missions article {padding:19px 19px 15px;background:#fffaf2;border:1px solid #dad4c4;border-radius:13px}
+.missions article:last-child {background:#f9e9cb;border-color:#c59f63}
+.matlab-section {border-top:1px solid var(--line)}
+.matlab-grid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
+.signal-panel,.matlab-files article {
+  min-width:0;padding:clamp(16px,2.5vw,28px);
+  border:1px solid var(--line);border-radius:15px;background:#1b211b;
+}
+.signal-panel {background:radial-gradient(ellipse at top right,#343226,transparent 78%),#1b211b}
+.signal-heading {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px}
+.signal-heading output {font:600 .88rem 'JetBrains Mono',monospace;color:#f3c988}
+.signal-heading output span {color:var(--muted)}
+.signal-panel canvas {display:block;width:100%;height:clamp(213px,25vw,300px);margin-top:12px}
+.signal-panel label {display:block;font-size:.82rem;color:var(--muted)}
+.signal-panel input {width:100%;accent-color:var(--gold);margin:8px 0 12px}
+.signal-panel input:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.peak-button,.file-links a {
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #6c6450;
+  border-radius:7px;font-size:.82rem;font-weight:650;color:var(--ink);text-decoration:none;
+}
+.peak-button:hover,.file-links a:hover {border-color:var(--gold);background:#443523}
+.matlab-files {display:grid;gap:12px}
+.matlab-files p {font-size:.91rem}
+.file-links {display:flex;flex-wrap:wrap;gap:8px}
+.file-links a svg {color:var(--gold)}
+@supports (animation-timeline:scroll()) {
+  .reading-progress {
+    display:block;position:absolute;inset:auto 0 -1px;height:2px;background:var(--gold);
+    transform:scaleX(0);transform-origin:left;
+    animation:reading-progress linear both;animation-timeline:scroll(root);
+  }
+  @keyframes reading-progress {to {transform:scaleX(1)}}
+}
+@media(max-width:750px) {
+  .matlab-grid {grid-template-columns:1fr}
+  .hero-grid {padding-block:38px}
+  .hero-photo {border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio .reading-progress {display:none}
+  .portfolio .graph-body {animation:none}
+  .portfolio .photo img,.portfolio .pf-button {transition:none;transform:none}
+}
